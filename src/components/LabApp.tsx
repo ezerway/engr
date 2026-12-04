@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   ChevronDown,
   Cpu,
+  Download,
   Library,
   List,
   RotateCcw,
@@ -40,6 +41,11 @@ import { CircuitSchematic } from '@/components/CircuitSchematic';
 import { OscilloscopeBench } from '@/components/OscilloscopeBench';
 import { HandbookDialog } from '@/components/HandbookDialog';
 import { cn } from '@/lib/utils';
+
+interface BeforeInstallPromptEvent extends Event {
+  prompt: () => Promise<void>;
+  userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
+}
 
 const STORAGE_KEY = 'ee_lab_full_mucluc_v1';
 const LETTERS = ['A', 'B', 'C', 'D'];
@@ -76,6 +82,7 @@ export function LabApp() {
   const [handbookOpen, setHandbookOpen] = useState(false);
   const [chaptersOpen, setChaptersOpen] = useState(false);
   const [mobilePanel, setMobilePanel] = useState<'mission' | 'bench'>('mission');
+  const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
 
   const activeBook =
     BOOKS.find((b) => b.id === activeBookId && b.status === 'available') ??
@@ -88,6 +95,15 @@ export function LabApp() {
 
   // Hydrate from localStorage on client
   useEffect(() => {
+    const onBeforeInstallPrompt = (e: Event) => {
+      e.preventDefault();
+      setInstallPrompt(e as BeforeInstallPromptEvent);
+    };
+    const onAppInstalled = () => setInstallPrompt(null);
+
+    window.addEventListener('beforeinstallprompt', onBeforeInstallPrompt);
+    window.addEventListener('appinstalled', onAppInstalled);
+
     try {
       const saved: SavedProgress | null = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
       if (saved && typeof saved === 'object') {
@@ -103,6 +119,11 @@ export function LabApp() {
     } catch {
       // ignore storage errors
     }
+
+    return () => {
+      window.removeEventListener('beforeinstallprompt', onBeforeInstallPrompt);
+      window.removeEventListener('appinstalled', onAppInstalled);
+    };
   }, []);
 
   const persistProgress = (
@@ -342,6 +363,22 @@ export function LabApp() {
 
           {/* Right: Compact XP & Actions */}
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            {installPrompt && (
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={async () => {
+                  await installPrompt.prompt();
+                  const { outcome } = await installPrompt.userChoice;
+                  if (outcome === 'accepted') setInstallPrompt(null);
+                }}
+                className="h-8 border-sky-500/40 bg-sky-500/15 px-2.5 text-xs text-sky-300 hover:bg-sky-500/25"
+              >
+                <Download className="size-3.5" />
+                <span className="hidden sm:inline">Cài app</span>
+              </Button>
+            )}
+
             <div className="flex items-center gap-1 rounded-full border border-border/80 bg-card/70 px-2.5 py-1 text-xs font-semibold">
               <Zap className="size-3.5 text-amber-400" />
               <span className="font-mono tabular-nums text-foreground">{score}</span>
