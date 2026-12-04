@@ -358,24 +358,23 @@ export function LabApp() {
     }
   }, [hydrated, view, activeBook, chapter, stage]);
 
-  // Shuffled option order when Exam Mode is enabled
+  // Always shuffle options deterministically by stage.id (and re-shuffle on retry / exam mode)
+  // so the correct answer is evenly distributed across A/B/C/D instead of staying at A.
   const displayOptions = useMemo(() => {
     if (!stage) return [];
     const items = stage.options.map((text, origIdx) => ({ text, origIdx }));
-    if (!examMode) return items;
-    // Deterministic Fisher-Yates shuffle per stage + examSeed
-    let hash = examSeed + 17;
+    let hash = (examSeed + 1) * 2654435761;
     for (let i = 0; i < stage.id.length; i++) {
-      hash = (hash * 31 + stage.id.charCodeAt(i)) >>> 0;
+      hash = (Math.imul(hash ^ stage.id.charCodeAt(i), 16777619)) >>> 0;
     }
     const arr = [...items];
     for (let i = arr.length - 1; i > 0; i--) {
-      hash = (hash * 1664525 + 1013904223) >>> 0;
+      hash = (Math.imul(hash, 1664525) + 1013904223) >>> 0;
       const j = hash % (i + 1);
       [arr[i], arr[j]] = [arr[j], arr[i]];
     }
     return arr;
-  }, [stage, examMode, examSeed]);
+  }, [stage, examSeed]);
 
   const toggleTheme = () => {
     const next = theme === 'dark' ? 'light' : 'dark';
@@ -444,7 +443,7 @@ export function LabApp() {
     setChosenOption(null);
     setSliderVal(stage.sliderDefault);
     setElapsedSec(0);
-    if (examMode) setExamSeed((s) => s + 1);
+    setExamSeed((s) => s + 1);
   };
 
   const handleNext = () => {
