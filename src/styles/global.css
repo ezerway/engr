@@ -2,13 +2,14 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/geist";
+@import "@fontsource-variable/jetbrains-mono";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --font-heading: var(--font-sans);
   --font-sans: 'Geist Variable', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, monospace;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -49,41 +50,43 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* Light Mode (Classroom / Bright Workshop) */
 :root {
-  --background: #070d19;
-  --foreground: #f1f5f9;
-  --card: #0f172a;
-  --card-foreground: #f1f5f9;
-  --popover: #0f172a;
-  --popover-foreground: #f1f5f9;
-  --primary: #38bdf8;
-  --primary-foreground: #070d19;
-  --secondary: #162033;
-  --secondary-foreground: #f1f5f9;
-  --muted: #162033;
-  --muted-foreground: #94a3b8;
-  --accent: #1e293b;
-  --accent-foreground: #f1f5f9;
-  --destructive: #f43f5e;
-  --border: #26354d;
-  --input: #26354d;
-  --ring: #38bdf8;
-  --chart-1: #38bdf8;
-  --chart-2: #10b981;
-  --chart-3: #f59e0b;
-  --chart-4: #8b5cf6;
-  --chart-5: #f43f5e;
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+  --primary: #0284c7;
+  --primary-foreground: #ffffff;
+  --secondary: #eef2f7;
+  --secondary-foreground: #0f172a;
+  --muted: #eef2f7;
+  --muted-foreground: #475569;
+  --accent: #e2e8f0;
+  --accent-foreground: #0f172a;
+  --destructive: #e11d48;
+  --border: #cbd5e1;
+  --input: #cbd5e1;
+  --ring: #0284c7;
+  --chart-1: #0284c7;
+  --chart-2: #059669;
+  --chart-3: #d97706;
+  --chart-4: #7c3aed;
+  --chart-5: #e11d48;
   --radius: 0.625rem;
-  --sidebar: #0f172a;
-  --sidebar-foreground: #f1f5f9;
-  --sidebar-primary: #38bdf8;
-  --sidebar-primary-foreground: #070d19;
-  --sidebar-accent: #162033;
-  --sidebar-accent-foreground: #f1f5f9;
-  --sidebar-border: #26354d;
-  --sidebar-ring: #38bdf8;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0f172a;
+  --sidebar-primary: #0284c7;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #eef2f7;
+  --sidebar-accent-foreground: #0f172a;
+  --sidebar-border: #cbd5e1;
+  --sidebar-ring: #0284c7;
 }
 
+/* Dark Minimal Lab Mode (Default) */
 .dark {
   --background: #070d19;
   --foreground: #f1f5f9;
@@ -132,10 +135,17 @@
     @apply bg-background text-foreground min-h-dvh antialiased;
     touch-action: manipulation;
     background-image:
+      radial-gradient(circle at 50% 0%, rgba(2, 132, 199, 0.06), transparent 45%),
+      linear-gradient(to right, rgba(148, 163, 184, 0.14) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+    background-size: 100% 100%, 32px 32px, 32px 32px;
+  }
+
+  .dark body {
+    background-image:
       radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.06), transparent 45%),
       linear-gradient(to right, rgba(38, 53, 77, 0.09) 1px, transparent 1px),
       linear-gradient(to bottom, rgba(38, 53, 77, 0.09) 1px, transparent 1px);
-    background-size: 100% 100%, 32px 32px, 32px 32px;
   }
 }
 
@@ -147,8 +157,7 @@
   scrollbar-width: none;
 }
 
-/* Subtle dark scrollbar for desktop scroll panels */
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(56, 189, 248, 0.22) transparent;
+  scrollbar-color: rgba(56, 189, 248, 0.28) transparent;
 }

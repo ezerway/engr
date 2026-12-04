@@ -1,0 +1,171 @@
+import type { Book } from '../types';
+
+export const TRANG_BI_DIEN_PLC_BOOK: Book = {
+  id: 'trang-bi-dien-plc-dcn-cd',
+  code: 'MĐ-PLC',
+  title: 'Trang Bị Điện & Điều Khiển PLC',
+  subtitle:
+    'Khí cụ điện đóng cắt, mạch khởi động động cơ 3 pha Sao – Tam giác, đảo chiều và lập trình Ladder PLC công nghiệp',
+  profession: 'Điện Công Nghiệp',
+  level: 'Cao Đẳng',
+  authors: 'Giáo trình chuẩn Tổng cục GDNN',
+  pageRange: 'Tr. 4–136',
+  accent: 'violet',
+  status: 'available',
+  formulas: [
+    {
+      title: 'Khởi động Sao (Y) – Tam giác (Δ)',
+      text: 'Khi đấu Sao: điện áp mỗi pha giảm √3 lần, dòng điện khởi động và mô-men mở máy giảm 3 lần so với đấu Tam giác trực tiếp (I_Y = I_Δ / 3).',
+    },
+    {
+      title: 'Nguyên tắc khóa chéo (Interlock)',
+      text: 'Trong mạch đảo chiều quay hoặc Sao–Tam giác, bắt buộc mắc tiếp điểm thường đóng (NC) của công-tắc-tơ này nối tiếp với cuộn hút công-tắc-tơ kia để chống ngắn mạch pha.',
+    },
+    {
+      title: 'Chu kỳ quét (Scan Cycle) của PLC',
+      text: 'PLC thực thi tuần tự khép kín: Đọc ngõ vào (Input Scan) → Thực thi chương trình Ladder → Cập nhật ngõ ra (Output Scan) → Tự kiểm tra hệ thống.',
+    },
+    {
+      title: 'Chọn dòng chỉnh định Rơ-le nhiệt (OL)',
+      text: 'Thường đặt I_OL = (1,05 ÷ 1,1) · I_đm của động cơ. Tiếp điểm 95–96 (NC) của rơ-le nhiệt mắc nối tiếp trong mạch điều khiển để cắt cuộn hút khi quá tải.',
+    },
+  ],
+  chapters: [
+    {
+      id: 'plc_ch1',
+      code: 'Bài 1',
+      pages: 'Tr. 4–46',
+      title: 'Khí Cụ Điện & Mạch Tự Giữ Động Cơ',
+      subtitle: 'Aptomat MCCB, Contactor, Rơ-le nhiệt và mạch mở máy trực tiếp DOL',
+      toc: [
+        { sec: '1.1', name: 'Cấu tạo & chọn Contactor, Aptomat và Rơ-le nhiệt', page: 8 },
+        { sec: '1.2', name: 'Mạch điều khiển tự giữ nút nhấn ON/OFF (DOL)', page: 24 },
+        { sec: '1.3', name: 'Mạch đảo chiều quay động cơ 3 pha có khóa chéo', page: 34 },
+      ],
+      stages: [
+        {
+          id: 'plc_1_1',
+          tier: 1,
+          tierName: 'Cấp 1 • Bảo vệ động cơ',
+          sectionRef: 'Mục 1.1 • Tr. 14',
+          title: 'Phân biệt chức năng của Aptomat (CB) và Rơ-le nhiệt (OL)',
+          circuitType: 'plc-star-delta',
+          sliderLabel: 'Thời gian chạy thử (s)',
+          sliderMin: 0,
+          sliderMax: 10,
+          sliderDefault: 2,
+          sliderUnit: 's',
+          meters: { v: '380 V', i: '14.2 A', f: '50 Hz' },
+          waveMode: 'sine',
+          context:
+            'Trong tủ điện điều khiển động cơ 3 pha 7,5kW, người thiết kế lắp cả Aptomat 3 cực ở đầu nguồn lẫn Rơ-le nhiệt gắn dưới Contactor.',
+          question: 'Tiếp điểm thường đóng 95–96 của Rơ-le nhiệt (OL) được đấu vào đâu?',
+          options: [
+            'Mắc trực tiếp lên 3 dây động lực L1–L2–L3 để cắt dòng ngắn mạch',
+            'Mắc nối tiếp vào mạch điều khiển (nối tiếp nút STOP và cuộn hút Contactor) để ngắt cuộn hút khi động cơ quá tải',
+            'Mắc song song với nút nhấn START để tự giữ nguồn',
+            'Chỉ dùng để cấp nguồn cho đèn báo pha mà không ngắt động cơ',
+          ],
+          correct: 1,
+          explanation:
+            'Rơ-le nhiệt không cắt trực tiếp dòng động lực lớn; khi quá tải lâu dài, thanh lưỡng kim uốn cong mở tiếp điểm NC (95–96) trong mạch điều khiển để mất điện cuộn hút Contactor, ngắt an toàn động cơ.',
+        },
+        {
+          id: 'plc_1_2',
+          tier: 2,
+          tierName: 'Cấp 2 • Sao – Tam giác',
+          sectionRef: 'Mục 1.3 • Tr. 38',
+          title: 'Xử lý sự cố nổ cầu chì khi chuyển từ Sao sang Tam giác',
+          circuitType: 'plc-star-delta',
+          sliderLabel: 'Thời gian đặt Timer chuyển Y→Δ',
+          sliderMin: 1,
+          sliderMax: 15,
+          sliderDefault: 6,
+          sliderUnit: 's',
+          meters: { v: '380 V', i: '22.0 A', f: '50 Hz' },
+          waveMode: 'amp-sine',
+          context:
+            'Động cơ 15kW khởi động chế độ Sao bình thường, nhưng đúng giây thứ 6 khi Timer chuyển sang Tam giác thì Aptomat nhảy nổ do ngắn mạch pha.',
+          question: 'Nguyên nhân nguy hiểm nhất gây ngắn mạch khi chuyển từ Sao (K-Y) sang Tam giác (K-Δ) là gì?',
+          options: [
+            'Thiếu khóa chéo NC giữa K-Y và K-Δ hoặc thời gian trễ chuyển tiếp quá ngắn làm cả hai Contactor cùng đóng đồng thời',
+            'Động cơ bị quay ngược chiều kim đồng hồ',
+            'Dây trung tính N không nối vào vỏ động cơ',
+            'Cuộn hút Contactor dùng điện áp 220V thay vì 24VDC',
+          ],
+          correct: 0,
+          explanation:
+            'Nếu K-Y (chập 3 đầu cuối cuộn dây) chưa nhả hết mà K-Δ đã đóng điện 3 pha vào, nguồn 380V bị ngắn mạch trực tiếp qua tiếp điểm K-Y. Bắt buộc phải có khóa chéo điện (NC) và khoảng trễ chuyển mạch 50–100ms.',
+        },
+      ],
+    },
+    {
+      id: 'plc_ch2',
+      code: 'Bài 2',
+      pages: 'Tr. 47–96',
+      title: 'Cấu Trúc PLC & Lập Trình Ladder Cơ Bản',
+      subtitle: 'Ngõ vào/ra số (DI/DO), tiếp điểm NO/NC, mạch tự giữ và Timer/Counter',
+      toc: [
+        { sec: '2.1', name: 'Phần cứng PLC: CPU, nguồn, đấu dây Sink/Source', page: 50 },
+        { sec: '2.2', name: 'Tập lệnh Ladder: Tiếp điểm NO, NC, Coil, Set/Reset', page: 66 },
+        { sec: '2.3', name: 'Ứng dụng Timer TON/TOF và Counter CTU trong dây chuyền', page: 82 },
+      ],
+      stages: [
+        {
+          id: 'plc_2_1',
+          tier: 2,
+          tierName: 'Cấp 2 • Nút STOP vật lý',
+          sectionRef: 'Mục 2.2 • Tr. 70',
+          title: 'Lập trình tiếp điểm Ladder cho nút dừng khẩn cấp STOP thường đóng (NC)',
+          circuitType: 'plc-ladder',
+          sliderLabel: 'Chu kỳ quét Scan Time',
+          sliderMin: 5,
+          sliderMax: 100,
+          sliderDefault: 60,
+          sliderUnit: 'ms',
+          meters: { v: '24 VDC', i: '18 mA', f: '100 Hz' },
+          waveMode: 'dc-clean',
+          context:
+            'Theo tiêu chuẩn an toàn công nghiệp (Fail-safe), nút nhấn STOP / E-STOP ngoài thực tế luôn dùng tiếp điểm vật lý thường đóng (NC) nối vào ngõ vào X1 của PLC (khi bình thường X1 = 1, khi bấm STOP hoặc đứt dây thì X1 = 0).',
+          question: 'Trong chương trình Ladder tự giữ động cơ Y0, cần đặt tiếp điểm kiểu nào cho X1?',
+          options: [
+            'Tiếp điểm thường đóng |/| X1 (NC trong phần mềm)',
+            'Tiếp điểm thường mở | | X1 (NO trong phần mềm)',
+            'Cuộn dây ngõ ra (X1)',
+            'Không cần đưa X1 vào chương trình Ladder',
+          ],
+          correct: 1,
+          explanation:
+            'Vì nút STOP vật lý là NC nên lúc bình thường tín hiệu X1 luôn ở mức 1. Trong Ladder phải dùng tiếp điểm thường mở | | X1 để dòng logic dẫn qua khi bình thường; khi bấm STOP (hoặc đứt dây), X1 về 0 làm ngắt ngay Y0.',
+        },
+        {
+          id: 'plc_boss_1',
+          tier: 4,
+          tierName: 'Cấp 4 • Boss PLC',
+          sectionRef: 'Tổng hợp MĐ-PLC',
+          title: 'Hiểu đúng hiện tượng "Double Coil" (trùng cuộn dây ngõ ra) trong PLC',
+          circuitType: 'plc-ladder',
+          sliderLabel: 'Chu kỳ quét Scan Time',
+          sliderMin: 5,
+          sliderMax: 100,
+          sliderDefault: 80,
+          sliderUnit: 'ms',
+          meters: { v: '24 VDC', i: '25 mA', f: '50 Hz' },
+          waveMode: 'square',
+          context:
+            'Một học viên viết chương trình Ladder có hai nhánh (Network 1 và Network 5) đều cùng điều khiển cuộn dây đầu ra (Y0) bằng lệnh OUT thông thường. Khi chạy thử, Network 1 có điều kiện đúng nhưng động cơ Y0 vẫn không chạy.',
+          question: 'Vì sao xảy ra lỗi này theo nguyên lý vòng quét (Scan Cycle) của PLC?',
+          options: [
+            'PLC chỉ cập nhật ngõ ra vật lý ở cuối chu kỳ quét nên trạng thái của cuộn dây Y0 tại Network 5 (nhánh sau cùng) sẽ ghi đè kết quả của Network 1',
+            'PLC bị hỏng bộ nhớ RAM do dùng quá 5 Network',
+            'Hai cuộn dây Y0 mắc song song làm sụt áp ngõ ra 24V',
+            'Lệnh OUT không dùng được cho ngõ ra Y0',
+          ],
+          correct: 0,
+          explanation:
+            'PLC quét chương trình từ trên xuống dưới và chỉ xuất dữ liệu từ vùng nhớ ảnh (Output Image) ra chân vật lý vào cuối chu kỳ quét. Do đó nếu lặp lệnh OUT (Y0) nhiều nơi (Double Coil), nhánh cuối cùng luôn thắng và ghi đè các nhánh trước.',
+        },
+      ],
+    },
+  ],
+};

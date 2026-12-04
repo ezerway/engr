@@ -30,6 +30,9 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Typecheck & validate book data
+        run: pnpm check
+
       - name: Build static site
         run: pnpm build
 

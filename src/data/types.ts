@@ -1,3 +1,52 @@
+export type CircuitType =
+  | 'pcb-material'
+  | 'semiconductor-pn'
+  | 'passive-rc'
+  | 'bjt-bias'
+  | 'mosfet-d'
+  | 'ic-pinout'
+  | 'amp-ec'
+  | 'darlington'
+  | 'cascode'
+  | 'diff-amp'
+  | 'schmitt'
+  | 'astable-bjt'
+  | 'oscillator-lc'
+  | 'phase-shift'
+  | 'reg-linear'
+  | 'reg-feedback'
+  | 'push-pull'
+  | 'pc-maintenance'
+  | 'pc-diagnostic'
+  | 'pc-bios'
+  | 'pc-cpu-chipset'
+  | 'pc-mainboard-post'
+  | 'pc-ram-beep'
+  | 'pc-ram-slot'
+  | 'pc-storage-hdd'
+  | 'laptop-arch'
+  | 'laptop-bga-chipset'
+  | 'laptop-power-seq'
+  | 'laptop-lcd-inverter'
+  | 'laptop-battery-adapter'
+  | 'power-scr'
+  | 'power-triac'
+  | 'power-dcdc-buck'
+  | 'power-inverter-igbt'
+  | 'digital-logic-gate'
+  | 'digital-flipflop'
+  | 'plc-star-delta'
+  | 'plc-ladder';
+
+export type WaveMode =
+  | 'dc-clean'
+  | 'amp-sine'
+  | 'invert-sine'
+  | 'sine'
+  | 'square'
+  | 'sine-to-square'
+  | 'push-pull-wave';
+
 export interface TocItem {
   sec: string;
   name: string;
@@ -10,14 +59,14 @@ export interface Stage {
   tierName: string;
   sectionRef: string;
   title: string;
-  circuitType: string;
+  circuitType: CircuitType;
   sliderLabel: string;
   sliderMin: number;
   sliderMax: number;
   sliderDefault: number;
   sliderUnit: string;
   meters: { v: string; i: string; f: string };
-  waveMode: string;
+  waveMode: WaveMode;
   context: string;
   question: string;
   options: string[];
@@ -56,6 +105,22 @@ export interface Book {
   status: 'available' | 'coming-soon';
   chapters: Chapter[];
   formulas: BookFormula[];
+}
+
+export interface BookSummary {
+  id: string;
+  code: string;
+  title: string;
+  subtitle: string;
+  profession: string;
+  level: string;
+  authors: string;
+  pageRange: string;
+  accent: BookAccent;
+  status: 'available' | 'coming-soon';
+  chapterCount: number;
+  stageIds: string[];
+  stageTiers: Record<string, number>;
 }
 
 export interface InsulationMaterial {

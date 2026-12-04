@@ -1,17 +1,17 @@
-import React, { useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { ArrowUpRight, Clock, Search } from 'lucide-react';
 import {
-  type Book,
   type BookAccent,
-  getBookCompletedCount,
-  getBookStageCount,
+  type BookSummary,
+  getSummaryCompletedCount,
+  getSummaryStageCount,
 } from '@/data/books';
 import { Input } from '@/components/ui/input';
 import { Progress } from '@/components/ui/progress';
 import { cn } from '@/lib/utils';
 
 interface BookLibraryProps {
-  books: Book[];
+  books: BookSummary[];
   activeBookId: string;
   completed: Record<string, boolean>;
   onSelectBook: (bookId: string) => void;
@@ -63,9 +63,9 @@ export function BookLibrary({
   }, [books, query, levelFilter, statusFilter]);
 
   const availableBooks = books.filter((b) => b.status === 'available');
-  const totalStagesAll = availableBooks.reduce((sum, b) => sum + getBookStageCount(b), 0);
+  const totalStagesAll = availableBooks.reduce((sum, b) => sum + getSummaryStageCount(b), 0);
   const totalDoneAll = availableBooks.reduce(
-    (sum, b) => sum + getBookCompletedCount(b, completed),
+    (sum, b) => sum + getSummaryCompletedCount(b, completed),
     0
   );
   const overallPct = totalStagesAll > 0 ? Math.round((totalDoneAll / totalStagesAll) * 100) : 0;
@@ -178,8 +178,8 @@ export function BookLibrary({
           {filteredBooks.map((book) => {
             const isAvailable = book.status === 'available';
             const isCurrent = book.id === activeBookId && isAvailable;
-            const stageCount = getBookStageCount(book);
-            const doneCount = getBookCompletedCount(book, completed);
+            const stageCount = getSummaryStageCount(book);
+            const doneCount = getSummaryCompletedCount(book, completed);
             const pct = stageCount > 0 ? Math.round((doneCount / stageCount) * 100) : 0;
 
             return (
@@ -225,7 +225,7 @@ export function BookLibrary({
 
                   {/* Title & Subtitle */}
                   <div className="space-y-1">
-                    <h2 className="text-base font-bold leading-snug text-foreground group-hover:text-white">
+                    <h2 className="text-base font-bold leading-snug text-foreground group-hover:text-primary">
                       {book.title}
                     </h2>
                     <p className="line-clamp-2 text-xs leading-relaxed text-muted-foreground">
@@ -245,7 +245,7 @@ export function BookLibrary({
                     <>
                       <div className="flex items-center justify-between text-[11px]">
                         <span className="text-muted-foreground">
-                          {book.chapters.length} bài • {stageCount} màn
+                          {book.chapterCount} bài • {stageCount} màn
                         </span>
                         <span className="font-mono font-semibold tabular-nums text-foreground">
                           {doneCount}/{stageCount}
